@@ -1,8 +1,8 @@
-![](https://badgen.net/github/stars/jitwxs/addax)![](https://badgen.net/github/forks/jitwxs/addax)![](https://badgen.net/github/release/jitwxs/addax)![](https://badgen.net/github/license/jitwxs/addax)
+## 01 Import Dependency
 
-### Import Dependency
+### 1.1 From Center Nexus [Recommend]
 
-Maven dependency:
+#### 1.1.1 Maven dependency
 
 ```xml
 <dependency>
@@ -13,15 +13,61 @@ Maven dependency:
 </dependency>
 ```
 
-Or Using Gradle:
+#### 1.1.2 Gradle
 
-```json
+```
 dependencies {
     testImplementation "com.github.jitwxs:addax:${latest-version}"
 }
 ```
 
-### Build Requirements
+### 1.2 From Jitpack
+
+#### 1.2.1 Maven dependency
+
+Step1: Add the JitPack repository to your build file
+
+```xml
+<repositories>
+    <repository>
+        <id>jitpack.io</id>
+        <url>https://jitpack.io</url>
+    </repository>
+</repositories>
+```
+
+Step2: Add the dependency
+
+```xml
+<dependency>
+    <groupId>com.github.jitwxs</groupId>
+    <artifactId>addax</artifactId>
+    <version>${latest-version}</version>
+</dependency>
+```
+
+#### 1.2.2 Gradle
+
+Step1: Add it in your root build.gradle at the end of repositories
+
+```
+allprojects {
+    repositories {
+    ...
+    maven { url 'https://jitpack.io' }
+    }
+}
+```
+
+Step2: Add the dependency
+
+```
+dependencies {
+	implementation 'com.github.jitwxs:addax:${latest-version}'
+}
+```
+
+## 02 Build Requirements
 
 - Java 1.8+ (tested with jdk8)
 - Maven 3.0+ (tested with maven 3.6.3)
@@ -38,6 +84,6 @@ If you don't have Docker running locally, you can skip tests with the `-DskipTes
 $ mvn clean install -DskipTests=true
 ```
 
-### Contributing
+## 03 Contributing
 
 If you would like to contribute code you can do through GitHub by forking the repository and sending a pull request into the `master` branch.
