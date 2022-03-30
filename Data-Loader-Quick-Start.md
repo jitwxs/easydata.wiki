@@ -1,6 +1,6 @@
-在本节中，将展示 Addax 的数据加载功能。
+在本节中，将为您快速展示 Addax 的数据加载功能。
 
-> 下文对应源码见：com.github.jitwxs.addax.sample.bean.WebsiteUserTest
+> 本页面源码见：[com.github.jitwxs.addax.sample.bean.WebsiteUserTest](https://github.com/jitwxs/addax/blob/master/addax-sample/src/test/java/com/github/jitwxs/addax/sample/bean/WebsiteUserTest.java)
 
 ## 01 数据准备
 
@@ -164,9 +164,9 @@ insert into website_user (id, first_name, last_name, age, email, gender, ip_addr
 
 ```java
 @Container
-    private static final JdbcDatabaseContainer container = new MySQLContainer()
-            .withDatabaseName("MOCK_DB")
-            .withInitScript("addax/sql/website_user.sql");
+private static final JdbcDatabaseContainer container = new MySQLContainer()
+    .withDatabaseName("MOCK_DB")
+    .withInitScript("addax/sql/website_user.sql");
 
 @Test
 public void loadMySQL() {
