@@ -1,6 +1,6 @@
-在本节中，将为您快速展示 Addax 的数据加载功能。
+在本节中，将为您快速展示 easydata 的数据加载功能。
 
-> 本页面源码见：[com.github.jitwxs.addax.sample.bean.WebsiteUserTest](https://github.com/jitwxs/addax/blob/master/addax-sample/src/test/java/com/github/jitwxs/addax/sample/bean/WebsiteUserTest.java)
+> 本页面源码见：[com.github.jitwxs.easydata.sample.bean.WebsiteUserTest](https://github.com/jitwxs/easydata/blob/master/easydata-sample/src/test/java/com/github/jitwxs/easydata/sample/bean/WebsiteUserTest.java)
 
 ## 01 数据准备
 
@@ -38,7 +38,7 @@ public class WebsiteUser {
 
 ### 2.1 加载 CSV 数据
 
-在 `resouces` 目录下创建 *addax/loader/website_user.csv* 文件，文件内容如下：
+在 `resouces` 目录下创建 *easydata/loader/website_user.csv* 文件，文件内容如下：
 
 ```csv
 id,first_name,last_name,age,email,gender,ip_address,agent,create_time
@@ -54,7 +54,7 @@ id,first_name,last_name,age,email,gender,ip_address,agent,create_time
 ```java
 @Test
 public void loadCsv() {
-    final LoaderProperties properties = LoaderProperties.builder().url("/addax/loader/website_user.csv").build();
+    final LoaderProperties properties = LoaderProperties.builder().url("/easydata/loader/website_user.csv").build();
 
     final List<WebsiteUser> userList = Loader.FILE_LOADER.loading(WebsiteUser.class, properties);
 
@@ -65,7 +65,7 @@ public void loadCsv() {
 
 ### 2.2 加载 JSON 数据
 
-在 `resouces` 目录下创建 *addax/loader/website_user.json* 文件，文件内容如下：
+在 `resouces` 目录下创建 *easydata/loader/website_user.json* 文件，文件内容如下：
 
 ```json
 [{
@@ -126,7 +126,7 @@ public void loadCsv() {
 ```java
 @Test
 public void loadJson() {
-    final LoaderProperties properties = LoaderProperties.builder().url("/addax/loader/website_user.json").build();
+    final LoaderProperties properties = LoaderProperties.builder().url("/easydata/loader/website_user.json").build();
 
     final List<WebsiteUser> userList = Loader.FILE_LOADER.loading(WebsiteUser.class, properties);
 
@@ -166,7 +166,7 @@ insert into website_user (id, first_name, last_name, age, email, gender, ip_addr
 @Container
 private static final JdbcDatabaseContainer container = new MySQLContainer()
     .withDatabaseName("MOCK_DB")
-    .withInitScript("addax/sql/website_user.sql");
+    .withInitScript("easydata/sql/website_user.sql");
 
 @Test
 public void loadMySQL() {
@@ -184,8 +184,3 @@ public void loadMySQL() {
     Assertions.assertEquals(5, userList.size());
 }
 ```
-
-
-
-
-
