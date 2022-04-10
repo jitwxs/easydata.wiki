@@ -1,69 +1,21 @@
 ## 01 Import Dependency
 
-### 1.1 From Center Nexus [Recommend]
-
-#### 1.1.1 Maven dependency
+### 1.1 Maven dependency
 
 ```xml
 <dependency>
     <groupId>com.github.jitwxs</groupId>
-    <artifactId>addax</artifactId>
+    <artifactId>easydata</artifactId>
     <version>${latest-version}</version>
     <scope>test</scope>
 </dependency>
 ```
 
-#### 1.1.2 Gradle
+### 1.2 Gradle
 
 ```
 dependencies {
-    testImplementation "com.github.jitwxs:addax:${latest-version}"
-}
-```
-
-### 1.2 From Jitpack
-
-#### 1.2.1 Maven dependency
-
-Step1: Add the JitPack repository to your build file
-
-```xml
-<repositories>
-    <repository>
-        <id>jitpack.io</id>
-        <url>https://jitpack.io</url>
-    </repository>
-</repositories>
-```
-
-Step2: Add the dependency
-
-```xml
-<dependency>
-    <groupId>com.github.jitwxs</groupId>
-    <artifactId>addax</artifactId>
-    <version>${latest-version}</version>
-</dependency>
-```
-
-#### 1.2.2 Gradle
-
-Step1: Add it in your root build.gradle at the end of repositories
-
-```
-allprojects {
-    repositories {
-    ...
-    maven { url 'https://jitpack.io' }
-    }
-}
-```
-
-Step2: Add the dependency
-
-```
-dependencies {
-	implementation 'com.github.jitwxs:addax:${latest-version}'
+    testImplementation "com.github.jitwxs:easydata:${latest-version}"
 }
 ```
 
@@ -72,7 +24,7 @@ dependencies {
 - Java 1.8+ (tested with jdk8)
 - Maven 3.0+ (tested with maven 3.6.3)
 
-Once these are in place you can build addax with all tests with:
+Once these are in place you can build easydata with all tests with:
 
 ```
 $ mvn clean install
