@@ -45,9 +45,9 @@ final Loader loader = new Loader(connection);
 
 | 描述               | 用例                                                         |
 | ------------------ | ------------------------------------------------------------ |
-| url 为 SELECT 语句 | [com.github.jitwxs.easydata.sample.bean.WebsiteUserTest#loadMySQL](https://github.com/jitwxs/easydata/blob/master/easydata-sample/src/test/java/com/github/jitwxs/easydata/sample/bean/WebsiteUserTest.java) |
-| url 为文件路径     | [com.github.jitwxs.easydata.sample.bean.WebsiteUserTest#loadCsv](https://github.com/jitwxs/easydata/blob/master/easydata-sample/src/test/java/com/github/jitwxs/easydata/sample/bean/WebsiteUserTest.java) |
-| 额外指定字段映射   | [com.github.jitwxs.easydata.core.loader.LoaderTest#loadingCsvWithExtraField](https://github.com/jitwxs/easydata/blob/master/easydata-sample/src/test/java/com/github/jitwxs/easydata/core/loader/LoaderTest.java) |
+| url 为 SELECT 语句 | com.github.jitwxs.easydata.sample.sample.bean.WebsiteUserTest#loadMySQL |
+| url 为文件路径     | com.github.jitwxs.easydata.sample.sample.bean.WebsiteUserTest#loadCsv |
+| 额外指定字段映射   | com.github.jitwxs.easydata.sample.core.loader.LoaderTest#loadingCsvWithExtraField |
 
 ### Execute
 

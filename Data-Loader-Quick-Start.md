@@ -1,6 +1,6 @@
 在本节中，将为您快速展示 easydata 的数据加载功能。
 
-> 本页面源码见：[com.github.jitwxs.easydata.sample.bean.WebsiteUserTest](https://github.com/jitwxs/easydata/blob/master/easydata-sample/src/test/java/com/github/jitwxs/easydata/sample/bean/WebsiteUserTest.java)
+> 本页面源码见：com.github.jitwxs.easydata.sample.sample.bean.WebsiteUserTest
 
 ## 01 数据准备
 
