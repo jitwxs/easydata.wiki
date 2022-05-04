@@ -46,7 +46,7 @@ assertDoesNotThrow(() -> EasyVerify.with(user1, user2).validateFields("age").ver
 
 ### 1.3 忽略类型差异
 
-默认情况下，EasyMock 会判断 `when` 方法的两个参数的类型，如果类型不一致，那么就直接校验失败了。您可通过该方法，让 EasyMock 不比较二者的类型差异。
+默认情况下，EasyMock 会判断 `with` 方法的两个参数的类型，如果类型不一致，那么就直接校验失败了。您可通过该方法，让 EasyMock 不比较二者的类型差异。
 
 ```java
 // java 枚举和 proto 枚举不能直接比较
