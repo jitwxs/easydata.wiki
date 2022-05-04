@@ -4,10 +4,10 @@
 
 ```xml
 <dependency>
-    <groupId>com.github.jitwxs</groupId>
-    <artifactId>easydata</artifactId>
-    <version>${latest-version}</version>
-    <scope>test</scope>
+  <groupId>io.github.jitwxs</groupId>
+  <artifactId>easydata</artifactId>
+  <version>${latest-version}</version>
+  <scope>test</scope>
 </dependency>
 ```
 
@@ -15,7 +15,7 @@
 
 ```
 dependencies {
-    testImplementation "com.github.jitwxs:easydata:${latest-version}"
+    testImplementation "io.github.jitwxs:easydata:${latest-version}"
 }
 ```
 
