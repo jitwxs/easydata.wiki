@@ -17,7 +17,7 @@ easydata 支持以下方式的数据加载：
 对于本地类型的数据加载，您可直接获取到 Loader 的静态实例：
 
 ```java
-com.github.jitwxs.easydata.core.loader.Loader#FILE_LOADER
+com.github.jitwxs.easydata.core.loader.EasyLoader.FILE_EASY_LOADER
 ```
 
 对于 MySQL 数据加载，您需要提供 MySQL 连接所必须的参数，用于构建 `MySQLConnection`，然后调用 Loader 的构造函数即可。
