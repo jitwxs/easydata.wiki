@@ -1,14 +1,6 @@
-在本节中，将为您快速展示 easydata 的数据加载功能。
+## 01 数据加载
 
-> 本页面源码见：com.github.jitwxs.easydata.sample.sample.bean.WebsiteUserTest
-
-## 01 数据准备
-
-首先我使用 [mockaroo](https://www.mockaroo.com) 随机生成测试数据，假设数据格式如下：
-
-![](./img/20220329234148791.png)
-
-创建对应的 Java Bean:
+用于测试的 Java 对象：
 
 ```java
 @Data
@@ -34,11 +26,9 @@ public class WebsiteUser {
 }
 ```
 
-## 02 本地数据加载
+### 1.1 CSV 数据加载
 
-### 2.1 加载 CSV 数据
-
-在 `resouces` 目录下创建 *easydata/loader/website_user.csv* 文件，文件内容如下：
+新建 *resources/easydata/loader/website_user.csv* 文件，内容如下：
 
 ```csv
 id,first_name,last_name,age,email,gender,ip_address,agent,create_time
@@ -49,23 +39,25 @@ id,first_name,last_name,age,email,gender,ip_address,agent,create_time
 5,Thacher,Okenfold,76,tokenfold4@purevolume.com,Bigender,172.53.50.228,"Mozilla/5.0 (Windows NT 6.2) AppleWebKit/537.4 (KHTML, like Gecko) Chrome/22.0.1229.94 Safari/537.4",2021-12-05 18:53:14
 ```
 
-编写用例：
+测试用例：
 
 ```java
+// see io.github.jitwxs.easydata.sample.bean.WebsiteUserTest#loadCsv
+
 @Test
 public void loadCsv() {
     final LoaderProperties properties = LoaderProperties.builder().url("/easydata/loader/website_user.csv").build();
 
-    final List<WebsiteUser> userList = Loader.FILE_LOADER.loading(WebsiteUser.class, properties);
+    final List<WebsiteUser> userList = EasyLoader.FILE_LOADER.loading(WebsiteUser.class, properties);
 
     Assertions.assertNotNull(userList);
     Assertions.assertEquals(5, userList.size());
 }
 ```
 
-### 2.2 加载 JSON 数据
+### 1.2 JSON 数据加载
 
-在 `resouces` 目录下创建 *easydata/loader/website_user.json* 文件，文件内容如下：
+新建 *resources/easydata/loader/website_user.json* 文件，内容如下：
 
 ```json
 [{
@@ -121,23 +113,23 @@ public void loadCsv() {
 }]
 ```
 
-编写用例：
+测试用例：
 
 ```java
+// see io.github.jitwxs.easydata.sample.bean.WebsiteUserTest#loadJson
+
 @Test
 public void loadJson() {
     final LoaderProperties properties = LoaderProperties.builder().url("/easydata/loader/website_user.json").build();
 
-    final List<WebsiteUser> userList = Loader.FILE_LOADER.loading(WebsiteUser.class, properties);
+    final List<WebsiteUser> userList = EasyLoader.FILE_LOADER.loading(WebsiteUser.class, properties);
 
     Assertions.assertNotNull(userList);
     Assertions.assertEquals(5, userList.size());
 }
 ```
 
-## 03 远程数据
-
-### 2.3 加载数据库数据
+### 1.3 DB 数据加载
 
 这里我使用 `testcontainer` 进行测试，你也可以将以下 DDL 语句创建在本地的数据库中。
 
@@ -160,13 +152,10 @@ insert into website_user (id, first_name, last_name, age, email, gender, ip_addr
 insert into website_user (id, first_name, last_name, age, email, gender, ip_address, agent, create_time) values (5, 'Cristin', 'MacHarg', 71, 'cmacharg4@ox.ac.uk', 'Genderqueer', '102.92.94.22', 'Mozilla/5.0 (Windows NT 6.2; rv:22.0) Gecko/20130405 Firefox/23.0', '2022-01-15 11:59:25');
 ```
 
-编写用例：
+测试用例：
 
 ```java
-@Container
-private static final JdbcDatabaseContainer container = new MySQLContainer()
-    .withDatabaseName("MOCK_DB")
-    .withInitScript("easydata/sql/website_user.sql");
+// see io.github.jitwxs.easydata.sample.bean.WebsiteUserTest#loadMySQL
 
 @Test
 public void loadMySQL() {
@@ -177,10 +166,127 @@ public void loadMySQL() {
                 container.getJdbcUrl());
 
     final LoaderProperties properties = LoaderProperties.builder().url("SELECT * FROM website_user").build();
-
-    final List<WebsiteUser> userList = new Loader(connection).loading(WebsiteUser.class, properties);
+    
+    final List<WebsiteUser> userList = new EasyLoader(connection).loading(WebsiteUser.class, properties);
 
     Assertions.assertNotNull(userList);
     Assertions.assertEquals(5, userList.size());
 }
 ```
+
+### 1.4 内存数据加载
+
+使用该功能，可以更轻量的加载 CSV / JSON 文件，而不强制从文件中读取，以 CSV 为例：
+
+```java
+// see io.github.jitwxs.easydata.sample.bean.WebsiteUserTest#loadEmbeddedCsv
+
+@Test
+public void loadEmbeddedCsv() {
+    final EasyLoader easyLoader = new EasyLoader(new EmbeddedConnection(FileFormatEnum.CSV));
+
+    final LoaderProperties properties = LoaderProperties.builder().url("id,first_name,last_name,age,email,gender,ip_address,agent,create_time\n" +
+            "1,Pepito,MacShane,2,pmacshane0@mashable.com,Male,229.152.71.123,\"Mozilla/5.0 (Macintosh; U; Intel Mac OS X 10_5_8; zh-tw) AppleWebKit/533.16 (KHTML, like Gecko) Version/5.0 Safari/533.16\",2022-03-28 17:11:06\n" +
+            "2,Con,Dine-Hart,48,cdinehart1@omniture.com,Female,232.143.248.181,Mozilla/5.0 (Windows NT 6.2; rv:21.0) Gecko/20130326 Firefox/21.0,2021-09-05 02:33:50\n" +
+            "3,Amelita,Pennoni,77,apennoni2@state.gov,Female,76.91.68.251,\"Mozilla/5.0 (Windows NT 6.1; WOW64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/27.0.1453.93 Safari/537.36\",2021-10-28 10:13:10\n" +
+            "4,Sheela,O'Shiel,94,soshiel3@arstechnica.com,Female,127.230.59.89,Mozilla/5.0 (Windows NT 6.1; Win64; x64; rv:25.0) Gecko/20100101 Firefox/25.0,2021-03-30 06:30:47\n" +
+            "5,Thacher,Okenfold,76,tokenfold4@purevolume.com,Bigender,172.53.50.228,\"Mozilla/5.0 (Windows NT 6.2) AppleWebKit/537.4 (KHTML, like Gecko) Chrome/22.0.1229.94 Safari/537.4\",2021-12-05 18:53:14").build();
+
+    final List<WebsiteUser> userList = easyLoader.loading(WebsiteUser.class, properties);
+
+    Assertions.assertNotNull(userList);
+    Assertions.assertEquals(5, userList.size());
+}
+```
+
+## 02 数据 Mock
+
+```java
+// 基本数据
+final double aDouble = EasyMock.run(double.class);
+// 包装数据
+final Integer integer = EasyMock.run(Integer.class);
+// 数组
+final char[] chars = EasyMock.run(char[].class);
+// 多维数组
+final boolean[][][] booleans = EasyMock.run(boolean[][][].class);
+
+// Java 枚举
+final SexEnum sexEnum = EasyMock.run(SexEnum.class);
+// Protobuf 枚举
+final EnumProto.SexEnum sexEnum = EasyMock.run(EnumProto.SexEnum.class);
+
+// Java 对象
+final OrderEvaluate orderEvaluate = EasyMock.run(OrderEvaluate.class);
+// Protobuf 对象
+final MessageProto.OrderEvaluate orderEvaluate = EasyMock.run(MessageProto.OrderEvaluate.class);
+
+// 集合
+final List<String> stringList = EasyMock.run(new TypeKit<List<String>>() {});
+// Map
+final Map<Boolean, Set<BigDecimal>> listMap = EasyMock.run(new TypeKit<Map<Boolean, Set<BigDecimal>>>() {});
+// KV Pair
+final Pair<Integer, IgnoreBean> beanPair = EasyMock.run(new TypeKit<Pair<Integer, IgnoreBean>>() {});
+
+```
+
+更多示例请参考：
+
+- io.github.jitwxs.easydata.core.mock.EasyMockTest
+- io.github.jitwxs.easydata.core.mock.SpecialClassMockTest
+- io.github.jitwxs.easydata.sample.core.mock.EasyMockTest
+
+## 03 数据转换
+
+```java
+import io.github.jitwxs.easydata.provider.ConvertProvider;
+import io.github.jitwxs.easydata.provider.ProviderFactory;
+
+final ConvertProvider delegate = ProviderFactory.delegate(ConvertProvider.class);
+
+// 字符串转数值
+assertEquals(111, delegate.convert("111", int.class));
+assertEquals(12.5, delegate.convert("12.5", double.class));
+
+// 字符串转 boolean
+assertEquals(true, delegate.convert("true", boolean.class));
+assertEquals(false, delegate.convert("0", boolean.class));
+assertEquals(true, delegate.convert("T", boolean.class));
+
+// 时间转换
+assertEquals(LocalDateTime.of(2022, 5, 29, 15, 1, 3, 0),
+        delegate.convert("2022-05-29 15:01:03.000", LocalDateTime.class));
+assertEquals(LocalDateTime.of(2022, 5, 29, 15, 0, 49, 921 * 1000000),
+        delegate.convert(1653807649921L, LocalDateTime.class));
+```
+
+
+更多示例请参考：
+
+- io.github.jitwxs.easydata.core.convert.SimpleConvertTest
+- io.github.jitwxs.easydata.core.convert.AboutTimeConvertTest
+- io.github.jitwxs.easydata.sample.core.convert.ProtoConvertTest
+
+## 04 数据验证
+
+用于比较两个对象是否相等，更多高阶移步后续文档。
+
+```java
+// 简单类型，相等
+assertDoesNotThrow(() -> EasyVerify.with(15, 15).verify());
+// 指定精度误差，相等
+assertDoesNotThrow(() -> EasyVerify.with(1D, 1.1D).withPrecision(0.2D).verify());
+
+final Collection<EnumProto.SexEnum> enums1 = Lists.newArrayList(EnumProto.SexEnum.MALE, EnumProto.SexEnum.FEMALE);
+final Collection<EnumProto.SexEnum> enums2 = new LinkedList<>(Arrays.asList(EnumProto.SexEnum.MALE, EnumProto.SexEnum.FEMALE));
+
+// arrayList, linkedList 直接比较，不想等
+assertThrows(AssertionError.class, () -> EasyVerify.with(enums1, enums2).verify());
+// arrayList, linkedList 忽略类型差异，相等
+assertDoesNotThrow(() -> EasyVerify.with(enums1, enums2).ignoreClassDiff(CONVERT_SAME_CLASS).verify());
+```
+
+更多示例请参考：
+
+- io.github.jitwxs.easydata.core.verify.*
+- io.github.jitwxs.easydata.sample.core.verify.*
