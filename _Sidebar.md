@@ -2,7 +2,7 @@
 
 - [[Home]]
 - [[Quick Start]]
-- [[Use Guide]]
+- Use Guide
   - [[Data Loader Guide]]
   - [[Data Mock Guide]]
   - [[Data Convert Guide]]
