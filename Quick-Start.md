@@ -166,7 +166,7 @@ public void loadMySQL() {
                 container.getJdbcUrl());
 
     final LoaderProperties properties = LoaderProperties.builder().url("SELECT * FROM website_user").build();
-    
+
     final List<WebsiteUser> userList = new EasyLoader(connection).loading(WebsiteUser.class, properties);
 
     Assertions.assertNotNull(userList);
@@ -227,7 +227,6 @@ final List<String> stringList = EasyMock.run(new TypeKit<List<String>>() {});
 final Map<Boolean, Set<BigDecimal>> listMap = EasyMock.run(new TypeKit<Map<Boolean, Set<BigDecimal>>>() {});
 // KV Pair
 final Pair<Integer, IgnoreBean> beanPair = EasyMock.run(new TypeKit<Pair<Integer, IgnoreBean>>() {});
-
 ```
 
 更多示例请参考：
@@ -260,7 +259,6 @@ assertEquals(LocalDateTime.of(2022, 5, 29, 15, 0, 49, 921 * 1000000),
         delegate.convert(1653807649921L, LocalDateTime.class));
 ```
 
-
 更多示例请参考：
 
 - io.github.jitwxs.easydata.core.convert.SimpleConvertTest
@@ -290,3 +288,21 @@ assertDoesNotThrow(() -> EasyVerify.with(enums1, enums2).ignoreClassDiff(CONVERT
 
 - io.github.jitwxs.easydata.core.verify.*
 - io.github.jitwxs.easydata.sample.core.verify.*
+
+## 05 MyBatis Mapper 静态检查
+
+验证 MyBatis Mapper 文件正确性，继承 `MyBatisMapperInspect` 抽象类即可。
+
+```java
+// see also io.github.jitwxs.easydata.sample.mapper.OrderEvaluateMapperTest
+public class OrderEvaluateMapperTest extends MyBatisMapperInspect<OrderEvaluateMapper> {
+    @Override
+    public List<IMapperInspectAction> actionList() {
+        return Arrays.asList(
+                new ResultMapAttributeMapperInspectAction("ResultMap", new String[]{"sId", "javaBeanUnknownFields"}),
+                new ColumnsMapperInspectAction("columns", "ResultMap"),
+                new SqlStatementMapperInspectAction()
+        );
+    }
+}
+```
