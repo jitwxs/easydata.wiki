@@ -289,7 +289,7 @@ assertDoesNotThrow(() -> EasyVerify.with(enums1, enums2).ignoreClassDiff(CONVERT
 - io.github.jitwxs.easydata.core.verify.*
 - io.github.jitwxs.easydata.sample.core.verify.*
 
-## 05 MyBatis Mapper 静态检查
+## 05 MyBatis Mapper 验证
 
 验证 MyBatis Mapper 文件正确性，继承 `MyBatisMapperInspect` 抽象类即可。
 
